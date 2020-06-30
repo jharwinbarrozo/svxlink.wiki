@@ -8,7 +8,7 @@ This is a quick instruction on how to install svxlink from source code. An easie
   `sudo apt install g++ cmake make libsigc++-2.0-dev libgsm1-dev libpopt-dev tcl-dev libgcrypt20-dev libspeex-dev libasound2-dev libopus-dev librtlsdr-dev doxygen groff alsa-utils vorbis-tools curl libcurl4-openssl-dev git rtl-sdr libcurl4-openssl-dev cmake libjsoncpp-dev`
   
 ### Create svxlink group, this is to prevent error during make install when svxlink group don't exist
-  `sudo addgroup svxlink`
+  `sudo useradd -r -g daemon svxlink`
 
 ### Create svxlink user and add to groups
   `sudo useradd -rG audio,plugdev,gpio,dialout svxlink`

@@ -1,0 +1,44 @@
+This is a quick instruction on how to install svxlink from source code. An easier way is to use precompiled packages already available in the latest Raspbian release.
+
+### Configure some Raspberry stuff (optional)
+  `sudo raspi-config`
+
+### Load packages (verified for Raspbian Buster 2019-07-23)
+  `sudo apt update`   
+  `sudo apt install g++ cmake make libsigc++-2.0-dev libgsm1-dev libpopt-dev tcl-dev libgcrypt20-dev libspeex-dev libasound2-dev libopus-dev librtlsdr-dev doxygen groff alsa-utils vorbis-tools curl libcurl4-openssl-dev git rtl-sdr libcurl4-openssl-dev cmake libjsoncpp-dev`
+  
+### Create svxlink group, this is to prevent error during make install when svxlink group don't exist
+  `sudo addgroup svxlink`
+
+### Create svxlink user and add to groups
+  `sudo useradd -rG audio,plugdev,gpio,dialout svxlink`
+
+### Download the software from Github and compile
+  `git clone http://github.com/sm0svx/svxlink.git`   
+  `mkdir svxlink/src/build`   
+  `cd svxlink/src/build`   
+
+  `cmake -DUSE_QT=OFF -DCMAKE_INSTALL_PREFIX=/usr -DSYSCONF_INSTALL_DIR=/etc -DLOCAL_STATE_DIR=/var -DWITH_SYSTEMD=ON ..`   
+  
+  `make -j4`   
+  `make doc`   
+  `sudo make install`   
+  `sudo ldconfig`   
+
+### Download Sounds
+English:
+
+  `cd /usr/share/svxlink/sounds/`   
+  `sudo curl -LO https://github.com/sm0svx/svxlink-sounds-en_US-heather/releases/download/18.03.1/svxlink-sounds-en_US-heather-16k-18.03.1.tar.bz2`   
+  `sudo tar xvjf svxlink-sounds-en_US-heather-16k-18.03.1.tar.bz2`   
+  `sudo ln -s en_US-heather-16k en_US`   
+
+### Start SvxLink now and always after reboot
+  `sudo systemctl enable --now svxlink`   
+
+### Start and stop Svxlink
+  `sudo systemctl start svxlink`   
+  `sudo systemctl stop svxlink`   
+
+### Monitor logfile
+  `tail -f /var/log/svxlink`   

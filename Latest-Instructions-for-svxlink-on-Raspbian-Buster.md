@@ -36,6 +36,9 @@ English:
 ### Start SvxLink now and always after reboot
   `sudo systemctl enable --now svxlink`   
 
+### To run svxlink
+   `svxlink`
+
 ### Start and stop Svxlink
   `sudo systemctl start svxlink`   
   `sudo systemctl stop svxlink`   

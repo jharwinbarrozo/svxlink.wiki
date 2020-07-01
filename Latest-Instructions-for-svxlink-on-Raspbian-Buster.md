@@ -45,3 +45,6 @@ English:
 
 ### Monitor logfile
   `tail -f /var/log/svxlink`   
+
+### converting wave to svxlink friendly wave format
+   `sox -r 16000 -b 16 -e signed-integer dv2jb-greeting.wav greeting.wav`

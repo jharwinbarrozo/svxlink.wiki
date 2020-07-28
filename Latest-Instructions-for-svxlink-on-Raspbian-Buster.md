@@ -48,3 +48,6 @@ English:
 
 ### converting wav to svxlink friendly wav format (16k sampling rate, 16 bit signed integer)
    `sox -r 16000 -b 16 -e signed-integer dv2jb-greeting.wav greeting.wav`
+
+### know the current commit   
+   `git log -1`

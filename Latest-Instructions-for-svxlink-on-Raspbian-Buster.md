@@ -38,6 +38,21 @@ English:
 ### Start SvxLink now and always after reboot
   `sudo systemctl enable --now svxlink`   
 
+## To set certain sound card to be always on default, first run   
+
+`$ alsamixeredit`   
+// Press F6 to know what is the number of your preferred sound card,
+take note of that number (usually 0 1 2 3)   
+
+//Then edit alsa.conf   
+`$ sudo nano /usr/share/alsa/alsa.conf`   
+
+`defaults.ctl.card 0`   
+`defaults.pcm.card 0`
+
+Change both to 1 (if your preferred soundcard has number 1 indicated from alsamixer)   
+
+
 ### To run svxlink
    `svxlink`
 

@@ -23,6 +23,8 @@ This is a quick instruction on how to install svxlink from source code. An easie
   `make -j4`   
   `make doc`   
   `sudo make install`   
+  if there's any error like /bin/chown: invalid group: 'svxlink:svxlink'   
+  `sudo addgroup --gid 496 svxlink`   
   `sudo ldconfig`   
 
 ### Download Sounds
